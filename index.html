@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Janen — Sweet Dreams & Bunnies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-blush: #fff0f6;
+      --bg-lavender: #f3e8ff;
+      --bg-peach: #ffe4e6;
+      --pink-primary: #ff5d8f;
+      --pink-deep: #e01e5a;
+      --pink-soft: #ffb3c6;
+      --pink-card: #fff8fb;
+      --lilac: #c084fc;
+      --mint: #86efac;
+      --gold: #fbbf24;
+      --text-ink: #4a2c38;
+      --text-muted: #8c5a6c;
+      --shadow-soft: 0 18px 40px rgba(224, 30, 90, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 179, 198, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(216, 180, 254, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(254, 205, 211, 0.65) 0%, transparent 50%),
+        linear-gradient(145deg, #fff5f8 0%, #fce7f3 50%, #f3e8ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 16px;
+    }
+
+    /* Ambient Floating Sparkles & Clouds */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      filter: blur(2px);
+      animation: floatSlow 12s infinite ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-22px) scale(1.06); }
+    }
+
+    /* Top Cute Header */
+    .top-pill {
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ffc2d1;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--pink-deep);
+      box-shadow: 0 8px 20px rgba(255, 93, 143, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* Stage Containers */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 520px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: stageFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    @keyframes stageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* STAGE 1: Growing Heart Button & Kawaii Pets */
+    .kawaii-duo-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+
+    .pet-bob {
+      animation: petBounce 2.6s infinite ease-in-out;
+      filter: drop-shadow(0 8px 12px rgba(224, 30, 90, 0.14));
+    }
+
+    .pet-bob.delay {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .stage-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.55rem, 5vw, 2.1rem);
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 0 #ffffff;
+    }
+
+    .stage-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 24px;
+      max-width: 340px;
+    }
+
+    .heart-arena {
+      position: relative;
+      width: 260px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 18px;
+    }
+
+    .heart-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transform: scale(1);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+      filter: drop-shadow(0 14px 24px rgba(224, 30, 90, 0.35));
+      user-select: none;
+    }
+
+    .heart-btn:active {
+      filter: drop-shadow(0 6px 12px rgba(224, 30, 90, 0.45));
+    }
+
+    .heart-svg {
+      width: 112px;
+      height: 112px;
+      display: block;
+    }
+
+    .heart-btn-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(157, 23, 77, 0.55);
+      pointer-events: none;
+      padding-bottom: 6px;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffb3c6;
+      border-radius: 999px;
+      padding: 8px 18px;
+      width: 100%;
+      max-width: 280px;
+      box-shadow: 0 8px 20px rgba(255, 93, 143, 0.12);
+    }
+
+    .progress-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ffe5ec;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff8fab, #ff4d6d, #c084fc);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Particle Burst Elements */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.4rem;
+      will-change: transform, opacity;
+      animation: particleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* STAGE 2: Wax-Sealed Envelope */
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      margin: 22px auto 18px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 20px 32px rgba(190, 24, 93, 0.22));
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #fff0f5 0%, #ffd6e0 100%);
+      border-radius: 18px;
+      border: 3px solid #ff8fab;
+      overflow: hidden;
+    }
+
+    /* Envelope Flaps */
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 2;
+    }
+
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #ffe5ec 0%, #ffc2d1 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 2;
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #ffb3c6 0%, #ffd6e0 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 3;
+    }
+
+    .env-flap-top {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ff8fab 0%, #ffb3c6 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+    }
+
+    .envelope-wrapper.opened .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Heart Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff4d6d, #c9184a 75%, #800f2f 100%);
+      box-shadow:
+        0 6px 14px rgba(128, 15, 47, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(89, 13, 34, 0.6);
+      border: 3px solid #ff758f;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2s infinite ease-in-out;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .env-stickers {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .stamp-badge {
+      background: #fff;
+      border: 2px dashed #ff758f;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      color: var(--pink-deep);
+      transform: rotate(-4deg);
+    }
+
+    /* Password Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 44, 56, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeInBackdrop 0.25s ease forwards;
+    }
+
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .password-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff0f6 100%);
+      border: 3px solid #ff8fab;
+      border-radius: 28px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(190, 24, 93, 0.28);
+      position: relative;
+      animation: popCard 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popCard {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .password-card.shake {
+      animation: shakeCard 0.42s ease;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .pw-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--pink-deep);
+      margin: 8px 0 4px;
+    }
+
+    .pw-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid #ffb3c6;
+      background: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      text-align: center;
+      color: var(--pink-deep);
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pw-input:focus {
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 0 4px rgba(255, 93, 143, 0.18);
+    }
+
+    .pw-error {
+      min-height: 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e11d48;
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cute {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-cute:active {
+      transform: scale(0.96);
+    }
+
+    .btn-unlock {
+      background: linear-gradient(135deg, #ff5d8f 0%, #e01e5a 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(224, 30, 90, 0.3);
+    }
+
+    .btn-cancel {
+      background: #ffe5ec;
+      color: var(--pink-deep);
+    }
+
+    /* STAGE 3: Pastel Graffiti Bunny & Roses + Heartfelt Goodnight Letter */
+    .graffiti-stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 18px 8px 28px;
+    }
+
+    /* Graffiti Wall Badges & Street-Art Stickers */
+    .graffiti-tag {
+      position: absolute;
+      font-family: 'Permanent Marker', cursive;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 3px solid #4a2c38;
+      box-shadow: 4px 4px 0px #4a2c38;
+      z-index: 8;
+      user-select: none;
+      animation: graffitiPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    .tag-top-left {
+      top: -10px;
+      left: 6px;
+      background: #ff8fab;
+      color: #fff;
+      font-size: 0.95rem;
+      transform: rotate(-9deg);
+      animation-delay: 0.1s;
+    }
+
+    .tag-top-right {
+      top: -8px;
+      right: 6px;
+      background: #d8b4fe;
+      color: #4a2c38;
+      font-size: 0.92rem;
+      transform: rotate(8deg);
+      animation-delay: 0.25s;
+    }
+
+    .tag-bottom-left {
+      bottom: 6px;
+      left: 10px;
+      background: #fde047;
+      color: #4a2c38;
+      font-size: 0.85rem;
+      transform: rotate(6deg);
+      animation-delay: 0.4s;
+    }
+
+    .tag-bottom-right {
+      bottom: 6px;
+      right: 10px;
+      background: #86efac;
+      color: #4a2c38;
+      font-size: 0.85rem;
+      transform: rotate(-7deg);
+      animation-delay: 0.5s;
+    }
+
+    @keyframes graffitiPop {
+      from { opacity: 0; transform: scale(0.3) rotate(0deg); }
+      to { opacity: 1; }
+    }
+
+    /* Graffiti Bunny & Rose Stickers */
+    .graffiti-art-left {
+      position: absolute;
+      top: 32px;
+      left: -12px;
+      z-index: 9;
+      transform: rotate(-12deg);
+      filter: drop-shadow(3px 4px 0px #4a2c38);
+      animation: graffitiPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+    }
+
+    .graffiti-art-right {
+      position: absolute;
+      top: 36px;
+      right: -10px;
+      z-index: 9;
+      transform: rotate(11deg);
+      filter: drop-shadow(3px 4px 0px #4a2c38);
+      animation: graffitiPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards;
+    }
+
+    .graffiti-rose-bl {
+      position: absolute;
+      bottom: 34px;
+      left: -8px;
+      z-index: 9;
+      transform: rotate(-15deg);
+      filter: drop-shadow(2px 3px 0px #4a2c38);
+    }
+
+    .graffiti-rose-br {
+      position: absolute;
+      bottom: 34px;
+      right: -8px;
+      z-index: 9;
+      transform: rotate(15deg);
+      filter: drop-shadow(2px 3px 0px #4a2c38);
+    }
+
+    /* Letter Stationery Card */
+    .letter-card {
+      position: relative;
+      z-index: 6;
+      background:
+        repeating-linear-gradient(
+          transparent,
+          transparent 31px,
+          rgba(255, 179, 198, 0.28) 32px
+        ),
+        linear-gradient(180deg, #fffdfd 0%, #fff5f8 100%);
+      border: 3px solid #4a2c38;
+      border-radius: 26px;
+      padding: 46px 26px 38px;
+      box-shadow:
+        8px 8px 0px #ff8fab,
+        0 24px 48px rgba(74, 44, 56, 0.18);
+      text-align: left;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #ffb3c6;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .letter-to {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.35rem;
+      color: var(--pink-deep);
+      line-height: 1;
+    }
+
+    .letter-moon-badge {
+      background: #f3e8ff;
+      border: 2px solid #c084fc;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      color: #7e22ce;
+    }
+
+    .letter-body {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: #4a2c38;
+      font-weight: 600;
+    }
+
+    .letter-body p {
+      margin-bottom: 14px;
+    }
+
+    .letter-signoff {
+      margin-top: 18px;
+      text-align: right;
+      font-family: 'Sacramento', cursive;
+      font-size: 2rem;
+      color: var(--pink-deep);
+      line-height: 1.1;
+    }
+
+    .replay-btn {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ff8fab;
+      color: var(--pink-deep);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 93, 143, 0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 420px) {
+      .letter-card {
+        padding: 42px 20px 34px;
+      }
+      .graffiti-art-left {
+        left: -6px;
+        transform: scale(0.84) rotate(-12deg);
+      }
+      .graffiti-art-right {
+        right: -6px;
+        transform: scale(0.84) rotate(11deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pastel Ambient Bubbles -->
+  <div class="ambient-layer" id="ambientLayer"></div>
+
+  <!-- Top Cute Pill -->
+  <div class="top-pill">
+    <span>🐰</span>
+    <span>Little Midnight Surprise</span>
+    <span>🐱</span>
+  </div>
+
+  <!-- STAGE 1: GROWING HEART BUTTON -->
+  <section class="stage active" id="stage1">
+    <div class="kawaii-duo-row">
+      <!-- Kawaii Bunny SVG -->
+      <svg class="pet-bob" width="76" height="86" viewBox="0 0 100 115" fill="none">
+        <!-- Left Ear -->
+        <ellipse cx="36" cy="28" rx="11" ry="26" transform="rotate(-10 36 28)" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="3.5"/>
+        <ellipse cx="36" cy="29" rx="5.5" ry="18" transform="rotate(-10 36 29)" fill="#FFC2D1"/>
+        <!-- Right Ear -->
+        <ellipse cx="64" cy="28" rx="11" ry="26" transform="rotate(10 64 28)" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="3.5"/>
+        <ellipse cx="64" cy="29" rx="5.5" ry="18" transform="rotate(10 64 29)" fill="#FFC2D1"/>
+        <!-- Head -->
+        <ellipse cx="50" cy="72" rx="34" ry="29" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="3.5"/>
+        <!-- Cheeks -->
+        <ellipse cx="31" cy="76" rx="6.5" ry="4" fill="#FF8FAB" opacity="0.65"/>
+        <ellipse cx="69" cy="76" rx="6.5" ry="4" fill="#FF8FAB" opacity="0.65"/>
+        <!-- Eyes -->
+        <circle cx="38" cy="69" r="4" fill="#4A2C38"/>
+        <circle cx="39.3" cy="67.5" r="1.4" fill="#FFFFFF"/>
+        <circle cx="62" cy="69" r="4" fill="#4A2C38"/>
+        <circle cx="63.3" cy="67.5" r="1.4" fill="#FFFFFF"/>
+        <!-- Nose & Mouth -->
+        <ellipse cx="50" cy="74" rx="3" ry="2.2" fill="#FF5D8F"/>
+        <path d="M45 78 Q47.5 81 50 78 Q52.5 81 55 78" stroke="#4A2C38" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <!-- Mini Bow -->
+        <path d="M62 47 L71 42 L69 51 Z" fill="#FF5D8F"/>
+        <path d="M77 49 L69 51 L73 43 Z" fill="#FF5D8F"/>
+        <circle cx="70" cy="47" r="2.5" fill="#FFE5EC"/>
+      </svg>
+
+      <!-- Kawaii Cat SVG -->
+      <svg class="pet-bob delay" width="76" height="86" viewBox="0 0 100 115" fill="none">
+        <!-- Left Cat Ear -->
+        <path d="M22 56 L27 25 L46 45 Z" fill="#FFF8FB" stroke="#C084FC" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M27 50 L30 32 L41 44 Z" fill="#F3E8FF"/>
+        <!-- Right Cat Ear -->
+        <path d="M78 56 L73 25 L54 45 Z" fill="#FFF8FB" stroke="#C084FC" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M73 50 L70 32 L59 44 Z" fill="#F3E8FF"/>
+        <!-- Head -->
+        <ellipse cx="50" cy="72" rx="34" ry="28" fill="#FFF8FB" stroke="#C084FC" stroke-width="3.5"/>
+        <!-- Whiskers -->
+        <line x1="12" y1="68" x2="24" y2="70" stroke="#C084FC" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="12" y1="75" x2="24" y2="75" stroke="#C084FC" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="88" y1="68" x2="76" y2="70" stroke="#C084FC" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="88" y1="75" x2="76" y2="75" stroke="#C084FC" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Cheeks -->
+        <ellipse cx="31" cy="76" rx="6.5" ry="4" fill="#FFB3C6" opacity="0.7"/>
+        <ellipse cx="69" cy="76" rx="6.5" ry="4" fill="#FFB3C6" opacity="0.7"/>
+        <!-- Happy Eyes -->
+        <path d="M33 69 Q38 63 43 69" stroke="#4A2C38" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M57 69 Q62 63 67 69" stroke="#4A2C38" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Nose & Mouth -->
+        <path d="M47.5 73 L52.5 73 L50 76 Z" fill="#FF5D8F"/>
+        <path d="M45 78 Q47.5 81 50 78 Q52.5 81 55 78" stroke="#4A2C38" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <!-- Forehead Bell/Heart -->
+        <circle cx="50" cy="52" r="4" fill="#FBBF24" stroke="#E01E5A" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <h1 class="stage-title">Tap the Magic Heart!</h1>
+    <p class="stage-subtitle">Give it 10 sweet taps to fill it with love and unlock your secret envelope.</p>
+
+    <div class="heart-arena">
+      <button class="heart-btn" id="heartBtn" aria-label="Tap heart button">
+        <svg class="heart-svg" viewBox="0 0 120 110" fill="none">
+          <defs>
+            <linearGradient id="heartGrad" x1="15" y1="10" x2="105" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF8FAB"/>
+              <stop offset="50%" stop-color="#FF4D6D"/>
+              <stop offset="100%" stop-color="#C9184A"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 100 C60 100 12 68 12 36 C12 20 24 10 38 10 C48 10 56 16 60 24 C64 16 72 10 82 10 C96 10 108 20 108 36 C108 68 60 100 60 100 Z" fill="url(#heartGrad)" stroke="#FFF0F5" stroke-width="4"/>
+          <!-- Glossy Highlight -->
+          <path d="M27 32 C27 24 33 19 40 19" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+        <span class="heart-btn-label" id="heartLabel">Tap Me</span>
+      </button>
+    </div>
+
+    <div class="progress-pill">
+      <div class="progress-text" id="progressText">0 / 10 Hearts Collected</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: WAX-SEALED ENVELOPE -->
+  <section class="stage" id="stage2">
+    <h2 class="stage-title">A Sealed Letter Arrived!</h2>
+    <p class="stage-subtitle">Tap the heart wax seal on the envelope to unlock your message.</p>
+
+    <div class="envelope-wrapper" id="envelopeBox" role="button" tabindex="0" aria-label="Open sealed envelope">
+      <div class="envelope-body">
+        <div class="env-flap-left"></div>
+        <div class="env-flap-right"></div>
+        <div class="env-flap-bottom"></div>
+        <div class="env-flap-top"></div>
+
+        <!-- Wax Seal -->
+        <div class="wax-seal" id="waxSeal">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFE5EC">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <div class="env-stickers">
+          <span class="stamp-badge">FOR: JANEN 🎀</span>
+          <span style="font-size: 1.35rem;">🐰🌷🐱</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSWORD MODAL -->
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="password-card" id="passwordCard">
+      <div style="font-size: 2rem;">🔐🐰</div>
+      <h3 class="pw-title">Secret Password</h3>
+      <p class="pw-hint">Enter the magic password to break the wax seal.</p>
+      <input
+        type="password"
+        id="pwInput"
+        class="pw-input"
+        placeholder="Type password..."
+        autocomplete="off"
+      />
+      <div class="pw-error" id="pwError"></div>
+      <div class="btn-row">
+        <button class="btn-cute btn-cancel" id="cancelPwBtn" type="button">Cancel</button>
+        <button class="btn-cute btn-unlock" id="unlockPwBtn" type="button">Unlock ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: GRAFFITI BUNNIES, ROSES & HEARTFELT GOODNIGHT MESSAGE -->
+  <section class="stage" id="stage3">
+    <div class="graffiti-stage-wrap">
+      <!-- Street-Art Pastel Graffiti Tags -->
+      <div class="graffiti-tag tag-top-left">BUNNY LOVE ★</div>
+      <div class="graffiti-tag tag-top-right">SWEET DREAMS!</div>
+      <div class="graffiti-tag tag-bottom-left">XOXO JANEN</div>
+      <div class="graffiti-tag tag-bottom-right">GOODNIGHT 🌙</div>
+
+      <!-- Graffiti Cool Bunny with Spray-Style Outline & Rose -->
+      <div class="graffiti-art-left">
+        <svg width="88" height="96" viewBox="0 0 110 120" fill="none">
+          <!-- Thick Graffiti Outline Ears -->
+          <ellipse cx="38" cy="30" rx="12" ry="27" transform="rotate(-14 38 30)" fill="#FF8FAB" stroke="#4A2C38" stroke-width="4.5"/>
+          <ellipse cx="38" cy="30" rx="5" ry="17" transform="rotate(-14 38 30)" fill="#FFF0F5"/>
+          <ellipse cx="68" cy="28" rx="12" ry="27" transform="rotate(12 68 28)" fill="#FF8FAB" stroke="#4A2C38" stroke-width="4.5"/>
+          <ellipse cx="68" cy="28" rx="5" ry="17" transform="rotate(12 68 28)" fill="#FFF0F5"/>
+          <!-- Bunny Head -->
+          <ellipse cx="53" cy="74" rx="35" ry="30" fill="#FFFFFF" stroke="#4A2C38" stroke-width="4.5"/>
+          <!-- Graffiti Star Eye -->
+          <path d="M40 64 L42.5 69 L48 69.5 L44 73 L45 78.5 L40 75.5 L35 78.5 L36 73 L32 69.5 L37.5 69 Z" fill="#FBBF24" stroke="#4A2C38" stroke-width="2"/>
+          <circle cx="67" cy="71" r="4.5" fill="#4A2C38"/>
+          <circle cx="68.5" cy="69.5" r="1.5" fill="#FFFFFF"/>
+          <!-- Cheeks & Smile -->
+          <circle cx="32" cy="80" r="5.5" fill="#FF5D8F" opacity="0.75"/>
+          <circle cx="74" cy="80" r="5.5" fill="#FF5D8F" opacity="0.75"/>
+          <path d="M48 80 Q53 86 58 80" stroke="#4A2C38" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Graffiti Blooming Roses Cluster -->
+      <div class="graffiti-art-right">
+        <svg width="86" height="92" viewBox="0 0 110 110" fill="none">
+          <!-- Leaves -->
+          <path d="M30 75 C12 72 10 55 28 56 Z" fill="#4ADE80" stroke="#4A2C38" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M80 75 C98 72 100 55 82 56 Z" fill="#4ADE80" stroke="#4A2C38" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M55 84 L55 104" stroke="#4A2C38" stroke-width="5" stroke-linecap="round"/>
+          <!-- Main Graffiti Rose -->
+          <circle cx="55" cy="52" r="28" fill="#FF4D6D" stroke="#4A2C38" stroke-width="4.5"/>
+          <path d="M38 48 C38 35 72 35 72 48 C72 62 42 64 42 50 C42 41 64 41 64 50 C64 56 50 56 50 50" stroke="#FFF0F5" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <!-- Sparkle Dots -->
+          <circle cx="24" cy="30" r="4" fill="#FDE047" stroke="#4A2C38" stroke-width="2.5"/>
+          <circle cx="88" cy="28" r="4" fill="#D8B4FE" stroke="#4A2C38" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- Bottom Corner Graffiti Roses -->
+      <div class="graffiti-rose-bl">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="22" fill="#FF758F" stroke="#4A2C38" stroke-width="4"/>
+          <path d="M20 30 C20 20 44 20 44 30 C44 40 24 41 24 31 C24 25 38 25 38 31" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="graffiti-rose-br">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="22" fill="#C084FC" stroke="#4A2C38" stroke-width="4"/>
+          <path d="M20 30 C20 20 44 20 44 30 C44 40 24 41 24 31 C24 25 38 25 38 31" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Heartfelt Goodnight Letter -->
+      <article class="letter-card">
+        <div class="letter-header">
+          <span class="letter-to">Dearest Janen,</span>
+          <span class="letter-moon-badge">✨ Goodnight Note</span>
+        </div>
+
+        <div class="letter-body">
+          <p>
+            Goodnight, Janen. As the day finally winds down and the world grows quiet, I just wanted to send you a little reminder of how truly wonderful and appreciated you are.
+          </p>
+          <p>
+            No matter how tiring or busy today may have been, I hope you let go of every worry and allow yourself to rest peacefully tonight. You deserve all the gentleness, warmth, and happiness this world has to offer.
+          </p>
+          <p>
+            May your sleep be deep and comforting, filled with the sweetest dreams—just like cute bunnies, blooming roses, and everything that makes you smile. Rest well, take care of yourself always, and wake up tomorrow feeling refreshed and loved.
+          </p>
+        </div>
+
+        <div class="letter-signoff">
+          Sweet dreams &amp; goodnight 💕
+        </div>
+      </article>
+    </div>
+
+    <button class="replay-btn" id="replayBtn" type="button">↻ Replay from Beginning</button>
+  </section>
+
+  <script>
+    // 1. Create soft floating background bubbles
+    const ambientLayer = document.getElementById('ambientLayer');
+    for (let i = 0; i < 14; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-bubble';
+      const size = 24 + Math.random() * 64;
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.top = `${Math.random() * 100}%`;
+      bubble.style.animationDelay = `${Math.random() * 8}s`;
+      bubble.style.animationDuration = `${9 + Math.random() * 8}s`;
+      ambientLayer.appendChild(bubble);
+    }
+
+    // 2. Cute Web Audio Chime Generator (no external MP3 files needed)
+    let audioCtx = null;
+    function playChime(step = 1) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const baseFreq = 440 + step * 38;
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, audioCtx.currentTime + 0.16);
+
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.23);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser
+      }
+    }
+
+    // 3. Stage 1: Heart Clicker Logic (10 Clicks -> Grow -> Envelope)
+    const MAX_CLICKS = 10;
+    let clickCount = 0;
+
+    const stage1 = document.getElementById('stage1');
+    const stage2 = document.getElementById('stage2');
+    const stage3 = document.getElementById('stage3');
+
+    const heartBtn = document.getElementById('heartBtn');
+    const heartLabel = document.getElementById('heartLabel');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+
+    const burstIcons = ['💖', '💗', '💓', '💕', '✨', '🌸', '🐰', '🐱', '🎀'];
+
+    function spawnHeartBurst(originEl, count = 12) {
+      const rect = originEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-particle';
+        p.textContent = burstIcons[Math.floor(Math.random() * burstIcons.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const distance = 65 + Math.random() * 95;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 25;
+        const rot = (Math.random() - 0.5) * 90;
+
+        p.style.left = `${centerX}px`;
+        p.style.top = `${centerY}px`;
+        p.style.setProperty('--dx', `${dx}px`);
+        p.style.setProperty('--dy', `${dy}px`);
+        p.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 980);
+      }
+    }
+
+    heartBtn.addEventListener('click', () => {
+      if (clickCount >= MAX_CLICKS) return;
+
+      clickCount++;
+      playChime(clickCount);
+
+      // Grow the heart button progressively on every click
+      const newScale = 1 + clickCount * 0.115;
+      heartBtn.style.transform = `scale(${newScale.toFixed(3)})`;
+
+      // Spawn flying heart effects from the button
+      spawnHeartBurst(heartBtn, clickCount === MAX_CLICKS ? 26 : 11);
+
+      // Update UI counter & progress bar
+      progressText.textContent = `${clickCount} / ${MAX_CLICKS} Hearts Collected`;
+      progressFill.style.width = `${(clickCount / MAX_CLICKS) * 100}%`;
+      heartLabel.textContent = clickCount < MAX_CLICKS ? `${clickCount}/10` : 'FULL! 💖';
+
+      // When 10 clicks are reached, transition smoothly to the sealed envelope
+      if (clickCount === MAX_CLICKS) {
+        setTimeout(() => {
+          stage1.classList.remove('active');
+          stage2.classList.add('active');
+        }, 750);
+      }
+    });
+
+    // 4. Stage 2: Envelope & Password Modal ('janen')
+    const envelopeBox = document.getElementById('envelopeBox');
+    const passwordModal = document.getElementById('passwordModal');
+    const passwordCard = document.getElementById('passwordCard');
+    const pwInput = document.getElementById('pwInput');
+    const pwError = document.getElementById('pwError');
+    const cancelPwBtn = document.getElementById('cancelPwBtn');
+    const unlockPwBtn = document.getElementById('unlockPwBtn');
+
+    function openPasswordPrompt() {
+      pwError.textContent = '';
+      pwInput.value = '';
+      passwordModal.classList.add('open');
+      setTimeout(() => pwInput.focus(), 120);
+    }
+
+    envelopeBox.addEventListener('click', openPasswordPrompt);
+    envelopeBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPasswordPrompt();
+      }
+    });
+
+    cancelPwBtn.addEventListener('click', () => {
+      passwordModal.classList.remove('open');
+    });
+
+    passwordModal.addEventListener('click', (e) => {
+      if (e.target === passwordModal) {
+        passwordModal.classList.remove('open');
+      }
+    });
+
+    function verifyPassword() {
+      const entered = pwInput.value.trim().toLowerCase();
+      if (entered === 'janen') {
+        passwordModal.classList.remove('open');
+        playChime(12);
+        envelopeBox.classList.add('opened');
+        spawnHeartBurst(envelopeBox, 28);
+
+        setTimeout(() => {
+          stage2.classList.remove('active');
+          stage3.classList.add('active');
+        }, 850);
+      } else {
+        pwError.textContent = 'Oops! Wrong password, try again 💕';
+        passwordCard.classList.remove('shake');
+        void passwordCard.offsetWidth;
+        passwordCard.classList.add('shake');
+        pwInput.focus();
+      }
+    }
+
+    unlockPwBtn.addEventListener('click', verifyPassword);
+    pwInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        verifyPassword();
+      }
+    });
+
+    // 5. Replay Button
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      clickCount = 0;
+      heartBtn.style.transform = 'scale(1)';
+      heartLabel.textContent = 'Tap Me';
+      progressText.textContent = '0 / 10 Hearts Collected';
+      progressFill.style.width = '0%';
+      envelopeBox.classList.remove('opened');
+
+      stage3.classList.remove('active');
+      stage1.classList.add('active');
+    });
+  </script>
+</body>
+</html>
